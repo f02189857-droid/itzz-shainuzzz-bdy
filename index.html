@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+
+    <link rel="stylesheet" href="1st.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Elements -->
+
+    <div class="stars"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <div class="big-heart">❤</div>
+
+    <div class="hearts"></div>
+
+    <!-- Main Content -->
+
+    <section class="hero">
+
+        <div class="content">
+
+            <h1 class="title">
+                Happy Birthday Shainzzzzuuuu ❤️
+            </h1>
+
+            <p id="typewriter"></p>
+
+            <button class="btn" onclick="location.href='indexx.html'">
+                Open Your Surprise 🎁
+            </button>
+
+            <p class="footer-line">
+                Made with ❤️ only for you
+            </p>
+
+        </div>
+
+    </section>
+
+<script>
+
+/* Typewriter */
+
+const text =
+"You turned boring days into my timeless memories. Thank you for making every moment feel special ❤️";
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,50);
+    }
+}
+
+typeWriter();
+
+/* Floating Hearts */
+
+const heartsContainer =
+document.querySelector(".hearts");
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+    Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+    Math.random() * 20 + 15 + "px";
+
+    heart.style.animationDuration =
+    Math.random() * 4 + 5 + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>

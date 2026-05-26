@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You ❤️</title>
+
+    <link rel="stylesheet" href="4th.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="hearts"></div>
+
+    <!-- Glow Orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <!-- Page Title -->
+
+    <h1 class="page-title">
+        ❤️ A Letter For You ❤️
+    </h1>
+
+    <!-- Letter -->
+
+    <div class="letter-container">
+
+        <div class="seal">
+            💖
+        </div>
+
+        <div class="letter-content">
+
+            <p class="greeting">
+                Myyyy lovelyy Shainuuuu 💖,
+            </p>
+
+            <p>
+                Happy birthdayy my babyyyy ❤️🫂.
+            </p>
+
+            <p>
+                Nuvvu naa life lo vachaka chala happy ga unna.
+                Football, games, college madhyalo unna naa world lo
+                nuvvu most special person ayyav. 🥹❤️
+            </p>
+
+            <p>
+                Ninnu entha love chesthunnaano nake telidhu
+                endhukante nuvve naa first love.
+            </p>
+
+            <p>
+                Konni sarlu
+                <i>
+                    "endhuku ra neepaina intha istam untadi anpistadi?"
+                </i>
+                ani nene alochistha untanu. 💖
+            </p>
+
+            <p>
+                Mana navvulu,
+                mana understanding,
+                mana madness anni chusthe
+                manam made for each other anipisthundi. 🫂❤️
+            </p>
+
+            <p>
+                Nuvvu naa biggest happiness
+                and naa favourite person. ❤️
+            </p>
+
+            <p>
+                Mana bond ilage life long undalani korukuntunna.
+            </p>
+
+            <p class="highlight">
+                Happy birthday once again chitii 💖
+                <br><br>
+                I love you so much Shainuuuu 😘❤️
+            </p>
+
+            <div class="signature">
+
+                <p>Itlu,</p>
+
+                <p>
+                    Nee Priyamaina Mogudu ❤️
+                </p>
+
+                <h2>
+                    Sidhartha Reddy 😁
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Surprise Section -->
+
+    <div class="surprise-section">
+
+        <p class="surprise-text">
+            Before you go... I have one last surprise for you 💖
+        </p>
+
+        <button id="fireworkBtn" class="firework-btn">
+            ❤️ Click Me Chitii ❤️
+        </button>
+
+    </div>
+
+    <!-- Hidden Final Message -->
+
+    <div id="finalMessage" class="final-message">
+
+        <h1>
+            🎆 Happy Birthday My Shainuuuu ❤️
+        </h1>
+
+        <p>
+            Thank you for every smile,
+            every laugh,
+            every memory,
+            and every beautiful moment we've shared together 🥹💖
+        </p>
+
+        <p>
+            No matter how many birthdays come...
+        </p>
+
+        <h2>
+            You'll always be my favourite gift ❤️
+        </h2>
+
+    </div>
+
+    <!-- Fireworks Canvas -->
+
+    <canvas id="fireworks"></canvas>
+
+    <!-- Floating Hearts -->
+
+    <script>
+
+        const heartsContainer =
+        document.querySelector(".hearts");
+
+        function createHeart(){
+
+            const heart =
+            document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left =
+            Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+            Math.random() * 20 + 15 + "px";
+
+            heart.style.animationDuration =
+            Math.random() * 4 + 5 + "s";
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(()=>{
+                heart.remove();
+            },9000);
+        }
+
+        setInterval(createHeart,500);
+
+        /* Reveal Final Message */
+
+        document
+        .getElementById("fireworkBtn")
+        .addEventListener("click",()=>{
+
+            document
+            .getElementById("finalMessage")
+            .style.display="block";
+
+            document
+            .getElementById("fireworkBtn")
+            .style.display="none";
+
+            document
+            .querySelector(".surprise-text")
+            .style.display="none";
+
+        });
+
+    </script>
+
+</body>
+</html>

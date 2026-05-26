@@ -1,0 +1,521 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f0c29,
+    #302b63,
+    #24243e
+    );
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    padding:80px 20px;
+
+    position:relative;
+
+    color:white;
+}
+
+/* Glow Orbs */
+
+.orb{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    z-index:0;
+}
+
+.orb1{
+
+    width:320px;
+    height:320px;
+
+    background:#ff4d88;
+
+    top:-100px;
+    left:-100px;
+
+    animation:floatOrb1 8s ease-in-out infinite;
+}
+
+.orb2{
+
+    width:280px;
+    height:280px;
+
+    background:#8a2be2;
+
+    bottom:-100px;
+    right:-100px;
+
+    animation:floatOrb2 10s ease-in-out infinite;
+}
+
+@keyframes floatOrb1{
+
+    50%{
+        transform:
+        translateX(30px)
+        translateY(40px);
+    }
+}
+
+@keyframes floatOrb2{
+
+    50%{
+        transform:
+        translateX(-30px)
+        translateY(-40px);
+    }
+}
+
+/* Page Title */
+
+.page-title{
+
+    position:relative;
+
+    z-index:5;
+
+    font-size:3.8rem;
+
+    margin-bottom:50px;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+    90deg,
+    #ffffff,
+    #ff8fab,
+    #ffffff
+    );
+
+    background-size:200%;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:shine 4s linear infinite;
+}
+
+@keyframes shine{
+
+    from{
+        background-position:0%;
+    }
+
+    to{
+        background-position:200%;
+    }
+}
+
+/* Letter */
+
+.letter-container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:90%;
+    max-width:850px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    border-radius:35px;
+
+    padding:70px 60px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.35);
+
+    animation:fadeUp 1.5s ease;
+}
+
+/* Seal */
+
+.seal{
+
+    position:absolute;
+
+    top:-30px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff4d88,
+    #ff7eb3
+    );
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:2rem;
+
+    box-shadow:
+    0 10px 25px rgba(255,77,136,.5);
+}
+
+/* Letter Content */
+
+.letter-content{
+
+    color:#f5f5f5;
+
+    line-height:2;
+
+    font-size:1.12rem;
+}
+
+.greeting{
+
+    font-size:2.5rem;
+
+    margin-bottom:25px;
+
+    color:#ffb3d1;
+
+    font-family:'Dancing Script',cursive;
+}
+
+.letter-content p{
+
+    margin-bottom:22px;
+}
+
+.highlight{
+
+    text-align:center;
+
+    font-size:1.4rem;
+
+    color:#ffb3d1;
+
+    font-weight:600;
+
+    margin-top:35px;
+}
+
+/* Signature */
+
+.signature{
+
+    margin-top:60px;
+
+    text-align:right;
+}
+
+.signature p{
+
+    margin-bottom:10px;
+}
+
+.signature h2{
+
+    font-size:2rem;
+
+    color:#ff8fab;
+
+    font-family:'Dancing Script',cursive;
+}
+
+/* Surprise Section */
+
+.surprise-section{
+
+    text-align:center;
+
+    margin-top:45px;
+
+    position:relative;
+
+    z-index:5;
+}
+
+.surprise-text{
+
+    margin-bottom:20px;
+
+    font-size:1.15rem;
+
+    color:#ffb3d1;
+}
+
+/* Button */
+
+.firework-btn{
+
+    border:none;
+
+    padding:16px 38px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:1rem;
+    font-weight:600;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff4d88,
+    #ff7eb3
+    );
+
+    transition:.4s ease;
+
+    box-shadow:
+    0 10px 25px rgba(255,77,136,.35);
+}
+
+.firework-btn:hover{
+
+    transform:
+    translateY(-5px)
+    scale(1.06);
+
+    box-shadow:
+    0 15px 35px rgba(255,77,136,.55);
+}
+
+/* Final Message */
+
+.final-message{
+
+    display:none;
+
+    text-align:center;
+
+    margin-top:60px;
+
+    position:relative;
+
+    z-index:10;
+
+    animation:fadeUp 1s ease;
+}
+
+.final-message h1{
+
+    font-size:3rem;
+
+    margin-bottom:25px;
+
+    color:#ff8fab;
+}
+
+.final-message p{
+
+    font-size:1.2rem;
+
+    line-height:2;
+
+    margin-bottom:20px;
+
+    color:#f5f5f5;
+}
+
+.final-message h2{
+
+    margin-top:20px;
+
+    font-size:2rem;
+
+    color:#ffffff;
+}
+
+/* Fireworks Canvas */
+
+#fireworks{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:9;
+}
+
+/* Floating Hearts */
+
+.hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:2;
+}
+
+.heart{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    opacity:.8;
+
+    animation:
+    floatUp linear infinite;
+}
+
+@keyframes floatUp{
+
+    0%{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    20%{
+        opacity:.8;
+    }
+
+    100%{
+
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+/* Fade Animation */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+
+@media(max-width:768px){
+
+    body{
+
+        padding:60px 15px;
+    }
+
+    .page-title{
+
+        font-size:2.4rem;
+
+        margin-bottom:40px;
+    }
+
+    .letter-container{
+
+        width:95%;
+
+        padding:55px 25px;
+    }
+
+    .greeting{
+
+        font-size:2rem;
+    }
+
+    .letter-content{
+
+        font-size:1rem;
+
+        line-height:1.9;
+    }
+
+    .highlight{
+
+        font-size:1.2rem;
+    }
+
+    .signature h2{
+
+        font-size:1.7rem;
+    }
+
+    .seal{
+
+        width:60px;
+        height:60px;
+
+        font-size:1.7rem;
+    }
+
+    .final-message h1{
+
+        font-size:2rem;
+    }
+
+    .final-message h2{
+
+        font-size:1.5rem;
+    }
+
+    .final-message p{
+
+        font-size:1rem;
+    }
+}

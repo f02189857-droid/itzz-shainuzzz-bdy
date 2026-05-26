@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Your Gifts ❤️</title>
+
+    <link rel="stylesheet" href="2nd.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="stars"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <div class="hearts"></div>
+
+    <!-- Main Content -->
+
+    <section class="container">
+
+        <h1 class="title">Open Your Gifts 💖</h1>
+
+        <p class="subtitle">
+            Every gift hides a little piece of my heart ❤️
+        </p>
+
+        <div class="gift-grid">
+
+            <div class="gift-box"
+                onclick="openGift(
+                '🎁 Your Smile',
+                'Your smile will be very cute ur my little kid. ❤️'
+                )">
+
+                <span>🎁</span>
+                <h3>Your Smile</h3>
+
+            </div>
+
+
+            <div class="gift-box"
+                onclick="openGift(
+                '💖 What I Love About You',
+                'The way you behave , the way u act childish aroud me.'
+                )">
+
+                <span>🎁</span>
+                <h3>What I Love About You</h3>
+
+            </div>
+
+
+            <div class="gift-box"
+                onclick="openGift(
+                '🤫 A secret moment',
+                'I still feeel ur lips babee. ❤️'
+                )">
+
+                <span>🎁</span>
+                <h3>A Secret Message</h3>
+
+            </div>
+
+
+            <div class="gift-box"
+                onclick="openGift(
+                '🌸 Future Promise',
+                'No matter what happens, I will always try to make u laugh chitti.'
+                )">
+
+                <span>🎁</span>
+                <h3>Future Promise</h3>
+
+            </div>
+
+
+            <div class="gift-box"
+                onclick="openGift(
+                '🎂 Your Birthday Wish',
+                'I hope we will be together forever.'
+                )">
+
+                <span>🎁</span>
+                <h3>Your Birthday Wish</h3>
+
+            </div>
+
+
+            <div class="gift-box"
+                onclick="openGift(
+                '❤️ One More Thing...',
+                'Meeting you was my luckiest thing. ❤️'
+                )">
+
+                <span>🎁</span>
+                <h3>One More Thing...</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Popup -->
+
+    <div class="popup" id="popup">
+
+        <div class="popup-content">
+
+            <h2 id="popupTitle"></h2>
+
+            <p id="popupMessage"></p>
+
+            <button onclick="closeGift()">
+                Close ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Next Page Button -->
+
+    <a href="indexxx.html" class="next-btn">
+        Continue ➜
+    </a>
+
+<script>
+
+function openGift(title, message){
+
+    document.getElementById("popupTitle").innerHTML = title;
+    document.getElementById("popupMessage").innerHTML = message;
+
+    document.getElementById("popup")
+    .classList.add("show");
+}
+
+function closeGift(){
+
+    document.getElementById("popup")
+    .classList.remove("show");
+}
+
+/* Floating Hearts */
+
+const heartsContainer =
+document.querySelector(".hearts");
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+    Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+    Math.random() * 20 + 15 + "px";
+
+    heart.style.animationDuration =
+    Math.random() * 4 + 5 + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>

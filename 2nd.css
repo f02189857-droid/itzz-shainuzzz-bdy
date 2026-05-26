@@ -1,0 +1,477 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:#0f0c29;
+    color:white;
+    position:relative;
+}
+
+/* Stars Background */
+
+.stars{
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(
+        rgba(255,255,255,.8) 1px,
+        transparent 1px
+    );
+
+    background-size:50px 50px;
+
+    opacity:.2;
+
+    animation:starMove 40s linear infinite;
+}
+
+@keyframes starMove{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+/* Glow Orbs */
+
+.orb{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    z-index:0;
+}
+
+.orb1{
+    width:320px;
+    height:320px;
+
+    background:#ff4d88;
+
+    top:-100px;
+    left:-100px;
+
+    animation:floatOrb1 8s ease-in-out infinite;
+}
+
+.orb2{
+    width:280px;
+    height:280px;
+
+    background:#8a2be2;
+
+    bottom:-100px;
+    right:-100px;
+
+    animation:floatOrb2 10s ease-in-out infinite;
+}
+
+@keyframes floatOrb1{
+    50%{
+        transform:
+        translateX(30px)
+        translateY(40px);
+    }
+}
+
+@keyframes floatOrb2{
+    50%{
+        transform:
+        translateX(-30px)
+        translateY(-40px);
+    }
+}
+
+/* Main Container */
+
+.container{
+    position:relative;
+    z-index:5;
+
+    width:90%;
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:80px 20px;
+
+    text-align:center;
+}
+
+/* Heading */
+
+.title{
+    font-size:4rem;
+    font-weight:800;
+
+    margin-bottom:15px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ffffff,
+        #ff8fab,
+        #ffffff
+    );
+
+    background-size:200%;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:shine 4s linear infinite;
+}
+
+@keyframes shine{
+    from{
+        background-position:0%;
+    }
+
+    to{
+        background-position:200%;
+    }
+}
+
+.subtitle{
+    color:rgba(255,255,255,.8);
+
+    margin-bottom:80px;
+
+    font-size:1.1rem;
+}
+
+/* Gift Grid */
+
+.gift-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:30px;
+
+    max-width:1100px;
+
+    margin:auto;
+}
+
+/* Gift Cards */
+
+.gift-box{
+
+    min-height:220px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    padding:35px 25px;
+
+    cursor:pointer;
+
+    transition:.4s ease;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.25);
+
+    animation:
+    floatGift 4s ease-in-out infinite;
+}
+
+.gift-box:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.04);
+
+    border-color:#ff6fa5;
+
+    box-shadow:
+    0 15px 35px rgba(255,77,136,.35);
+}
+
+.gift-box span{
+
+    font-size:3rem;
+
+    display:block;
+
+    margin-bottom:20px;
+}
+
+.gift-box h3{
+
+    font-size:1.25rem;
+
+    font-weight:600;
+
+    line-height:1.4;
+}
+
+@keyframes floatGift{
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* Popup Overlay */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.75);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.4s ease;
+
+    z-index:100;
+}
+
+.popup.show{
+
+    opacity:1;
+    visibility:visible;
+}
+
+/* Popup Card */
+
+.popup-content{
+
+    width:90%;
+    max-width:550px;
+
+    padding:40px;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.35);
+
+    animation:popupAppear .4s ease;
+}
+
+@keyframes popupAppear{
+
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.popup-content h2{
+
+    color:#ff8fab;
+
+    margin-bottom:20px;
+}
+
+.popup-content p{
+
+    line-height:1.8;
+
+    color:#f2f2f2;
+
+    margin-bottom:25px;
+}
+
+.popup-content button{
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d88,
+        #ff7eb3
+    );
+
+    transition:.3s;
+}
+
+.popup-content button:hover{
+
+    transform:scale(1.05);
+}
+
+/* Continue Button */
+
+.next-btn{
+
+    position:fixed;
+
+    bottom:30px;
+    right:30px;
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d88,
+        #ff7eb3
+    );
+
+    box-shadow:
+    0 10px 25px rgba(255,77,136,.4);
+
+    z-index:20;
+
+    transition:.3s;
+}
+
+.next-btn:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.05);
+}
+
+/* Floating Hearts */
+
+.hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:2;
+}
+
+.heart{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    opacity:.8;
+
+    animation:
+    floatUp linear infinite;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    20%{
+        opacity:.8;
+    }
+
+    100%{
+
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:2.6rem;
+    }
+
+    .subtitle{
+        font-size:1rem;
+        margin-bottom:50px;
+    }
+
+    .gift-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:20px;
+    }
+
+    .gift-box{
+        min-height:180px;
+        padding:20px 15px;
+    }
+
+    .gift-box span{
+        font-size:2.2rem;
+    }
+
+    .gift-box h3{
+        font-size:.95rem;
+    }
+
+    .next-btn{
+        bottom:20px;
+        right:20px;
+    }
+}
